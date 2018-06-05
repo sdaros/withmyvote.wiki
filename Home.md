@@ -21,10 +21,28 @@ Just some brainstorming notes here
 ### Entities
 
 - Voter
- - has_a: Alias
+
+```go
+type Voter struct {
+    Alias string
+}
+```
 - TODO {A "thing" to vote on}
 
 ### Functionality
 
 - vote for {A "thing" to vote on}
-- retract a vote
+
+```go
+type Vote interface {
+   Vote(TODO) error
+}
+```
+
+- TODO retract a vote (there is probably a better for "retract")
+
+```go
+type Vote interface {
+   Retract(TODO) error
+}
+```
