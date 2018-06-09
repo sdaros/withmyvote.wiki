@@ -20,13 +20,25 @@ Just some brainstorming notes here
 
 ### Entities
 
-- Voter
+- Voter: a person who wants to vote on {A "thing" to vote on}
 
 ```go
+// in pkg/app/app.go
 type Voter struct {
     Alias string
 }
 ```
+
+- Route: associates a `http.Handler` with a URL path that it will be served on 
+
+```go
+// in pkg/app/app.go
+type Route struct {
+    path string
+    handler http.Handler
+}
+```
+
 - TODO {A "thing" to vote on}
 
 ### Functionality
@@ -34,6 +46,10 @@ type Voter struct {
 - vote for {A "thing" to vote on}
 
 ```go
+// in pkg/app/app.go
+// it would be more idiomatic in go to call this interface
+// a "Voter" instead of a "Vote". But that's obviously
+// confusing here. I'm not sure what else to call it
 type Vote interface {
    Vote(TODO) error
 }
@@ -43,6 +59,7 @@ type Vote interface {
 
 ```go
 type Vote interface {
+// in pkg/app/app.go
    Retract(TODO) error
 }
 ```
