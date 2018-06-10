@@ -10,17 +10,27 @@ Just some brainstorming notes here
 
 ## User Stories
 
-- As a {Voter} I want to {vote} on {A "thing" to vote on} using my smartphone by visiting a URL in my browser
+- As a {Voter} I want to {vote} on a {"thing" to vote on} using my smartphone by visiting a URL in my browser
 - As a {Voter} I want to be warned if I accidently try to {vote} twice (by switching browsers, on the same device).
 - As a {Voter} I still want to be able to {vote} twice if I think my vote is more important than others :)
 - As a {Voter} I want to be able to enter an {Alias} to vote instead of letting the javascript that is running on the site fingerprint my device
-
+- As a {Ballot Creator} I want to be able to send a `HTTP GET` request to a url path that does not yet exist (which will be the label for a new {"thing" to vote on} and register my new {Ballot} that way.
+```sh
+curl --method GET http://withmy.vote/new-thing-to-vote-for
+```
+- As a {Ballot Creator} I expect to then fill out a `<input type="textArea">` with basic github-flavoured markdown to add vote candidates (options)
+```markdown
+[-] Option 1: Pizza
+[-] Option 2: Sushi
+[-] Option 3: Burgers
+```
+- As a {Ballot Creator} I expect that I will be able to {cast} my {vote} when I send a `HTTP GET` request to the newly created/registered {"thing" to vote on}
 
 ## Domain specific things
 
 ### Entities
 
-- Voter: a person who wants to vote on {A "thing" to vote on}
+- Voter: a person who wants to vote on a {"thing" to vote on}
 
 ```go
 // in pkg/app/app.go
@@ -39,11 +49,11 @@ type Route struct {
 }
 ```
 
-- TODO {A "thing" to vote on}
+- TODO a {"thing" to vote on}
 
 ### Functionality
 
-- vote for {A "thing" to vote on}
+- vote for a {"thing" to vote on}
 
 ```go
 // in pkg/app/app.go
