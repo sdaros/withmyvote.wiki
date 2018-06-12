@@ -86,3 +86,5 @@ type Caster interface {
    Retract(Vote, Issue) error
 }
 ```
+
+- NEXT Class-Diagram with relationships
