@@ -71,7 +71,7 @@ type Ballot struct {
 ```go
 // in pkg/app/app.go
 type Caster interface {
-   Cast(Vote) error
+   Cast(Vote, Issue) error
 }
 ```
 
@@ -80,7 +80,7 @@ type Caster interface {
 ```go
 type Caster interface {
 // in pkg/app/app.go
-   Cast(Vote) error
-   Retract(Vote) error
+   Cast(Vote, Issue) error
+   Retract(Vote, Issue) error
 }
 ```
