@@ -14,7 +14,7 @@ Just some brainstorming notes here
 - As a {Voter} I want to be warned if I accidently try to {cast} a {vote} twice (by switching browsers, on the same device).
 - As a {Voter} I still want to be able to {cast} a {Vote} twice if I think my vote is more important than others :)
 - As a {Voter} I want to be able to enter an {Alias} to vote instead of letting the javascript that is running on the site fingerprint my device
-- As a {Ballot Creator} I want to be able to send a `HTTP GET` request to a url path that does not yet exist (which will be the label for a new {Issue} and register my new {Ballot} that way.
+- As a {Ballot Creator} I want to be able to send a `HTTP GET` request to a url path that does not yet exist (which will be the label for a new {Issue}) and register my new {Ballot} that way.
 ```sh
 curl --method GET http://withmy.vote/new-thing-to-vote-for
 ```
@@ -48,8 +48,8 @@ type Route struct {
     handler http.Handler
 }
 ```
-
 - Issue: is the subject matter that many {Voter}s can {cast} their {Vote} on
+- Ballot: the html form with input radio buttons to allow the user to select the option they want to vote on
 
 ### Functionality
 
