@@ -53,6 +53,8 @@ type Route struct {
 // in TODO
 type Issue struct {
     Candidates []Candidate
+    Cast(Vote, Candidate) error
+    Retract(Vote, Candidate) error
 }
 ```
 - Ballot: the html form with input radio buttons to allow the user to select the option they want to vote on
