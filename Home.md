@@ -49,7 +49,20 @@ type Route struct {
 }
 ```
 - Issue: is the subject matter that many {Voter}s can {cast} their {Vote} on
+```go
+// in TODO
+type Issue struct {
+    Candidates []Candidate
+}
+```
 - Ballot: the html form with input radio buttons to allow the user to select the option they want to vote on
+```go
+// in TODO
+type Ballot struct {
+    markdown string
+    html string
+}
+```
 
 ### Functionality
 
