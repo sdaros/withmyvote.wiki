@@ -86,5 +86,6 @@ type Caster interface {
    Retract(Vote, Issue) error
 }
 ```
+### Overview Diagramm
 
-- NEXT Class-Diagram with relationships
+![Overview](https://cip.li/res/withmyvote.png)
